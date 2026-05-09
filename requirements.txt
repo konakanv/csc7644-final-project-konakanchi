@@ -1,0 +1,8 @@
+streamlit
+pymupdf
+openai
+pandas
+python-dotenv
+numpy
+faiss-cpu
+rank-bm25
