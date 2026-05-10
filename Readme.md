@@ -79,6 +79,92 @@ The system consists of the following major components:
   - clarity
   - schema fit
 
+# Repository Organization
+
+```text
+.
+├── app.py
+├── requirements.txt
+├── README.md
+├── .env.example
+├── .gitignore
+│
+├── data/
+│
+├── outputs/
+│   ├── rag_summaries.json
+│   ├── baseline_summaries.json
+│   ├── summary_quality_evaluation.csv
+│   ├── retrieval_quality_evaluation.csv
+│   ├── retrieval_debug_scores.csv
+│   └── debug/
+│
+└── src/
+    ├── config.py
+    ├── pdf_utils.py
+    ├── chunking.py
+    ├── rag_index.py
+    ├── summarizer.py
+    ├── comparator.py
+    ├── evaluator.py
+    └── openai_utils.py
+```
+
+---
+
+# Main Files
+
+## `app.py`
+Main Streamlit application interface.
+
+## `src/pdf_utils.py`
+PDF text extraction, page handling, and text cleaning utilities.
+
+## `src/chunking.py`
+Academic section detection and chunk creation logic.
+
+## `src/rag_index.py`
+Hybrid retrieval system using embeddings, BM25, and section-aware boosting.
+
+## `src/summarizer.py`
+RAG and baseline summary generation logic.
+
+## `src/comparator.py`
+Section-by-section paper comparison and narrative comparison generation.
+
+## `src/evaluator.py`
+Summary evaluation and retrieval quality evaluation utilities.
+
+## `src/openai_utils.py`
+Helper functions for OpenAI API calls.
+
+---
+
+# Output Files
+
+The application generates the following outputs:
+
+- `rag_summaries.json`
+- `baseline_summaries.json`
+- `summary_quality_evaluation.csv`
+- `retrieval_quality_evaluation.csv`
+- `retrieval_debug_scores.csv`
+
+Debug files are also saved for:
+
+- extracted text
+- section detection
+- chunk generation
+
+---
+
+# Limitations
+
+- PDF extraction quality depends on PDF formatting.
+- Scanned PDFs without embedded text may not work correctly.
+- Section detection is heuristic-based and may vary across paper formats.
+- LLM-based evaluation is useful but not a replacement for human review.
+
 ---
 
 # Setup Instructions
